@@ -128,7 +128,7 @@ Service | Description | Config File(s)
 
 Changelog Release 2.0
 --
-* started from scratch with a new Debian Stretch image and new setup based on [full installation manual](https://github.com/smarthomeNG/smarthome/wiki/Komplettanleitung).
+* started from scratch with a new Debian Stretch image and new setup based on [full installation manual](https://www.smarthomeNG.de/user/installation/komplettanleitung/komplettanleitung.html).
 
 Changelog Release 2.0.1
 --
