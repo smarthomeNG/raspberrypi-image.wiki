@@ -108,7 +108,7 @@ The following services are installed but have to be activated and started with *
 
 Service | Description | Config File(s)
 ---|---|---
-[NFS] | Access your files from anywhere without login | /etc/exports
+[NFS](NFS) | Access your files from anywhere without login | /etc/exports
 [lircd] | Use infrared capabilities | /etc/lirc/lirc_options.conf
 [susvd] | If you use an emergency battery system from [S.USV](http://www.s-usv.de/susv_pibasic_en.html) | /opt/susvd
 [monit] | Monitoring Service to restart failed services, etc. | /etc/monit/monitrc
