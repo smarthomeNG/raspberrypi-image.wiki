@@ -71,15 +71,16 @@ o Raspi >=3+: just plug in your USB stick.
 3. Run **setup_all** to enable/disable/install or configure services, to expand your file system and change languages. BE AWARE: On English keyboards german y is z.
 4. Update SmarthomeNG configuration with your own:
 
-*etc/plugin.yaml
-etc/logic.yaml
-etc/logging.yaml
-etc/smarthome.yaml
-logics/\*
+*etc/plugin.yaml, 
+etc/logic.yaml, 
+etc/logging.yaml, 
+etc/smarthome.yaml, 
+logics/\*, 
 items/\**
 Be aware to change the editor of your choice to save **line endings** in LINUX style and the text itself as **UTF-8**!!!
 
 In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](http://smarthomeng.de/user/konfiguration/items/initiale_itemkonfiguration.html)
+
 5. You can transfer files to your Raspberry Pi using one of these methods or directly edit files on the Raspi using **nano**:
 
 a) SFTP, Port 22. Login: smarthome, Password: none. Using WinSCP, FileZilla, etc.
