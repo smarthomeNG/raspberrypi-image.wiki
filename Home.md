@@ -262,27 +262,26 @@ Changed/Fixed:
 Changelog 10.1.6.1
 --
 New:
-possibility to install node-red via setup_nodered.sh
+* possibility to install node-red via setup_nodered.sh
 
 Updated:
-SmarthomeNG 1.6.1 (Plugin Update Release)
-Raspbian Buster lite from July 2019
-Python 2.7.16
-Python 3.7.3
-PHP 7.3.11
+* SmarthomeNG 1.6.1 (Plugin Update Release)
+* Raspbian Buster lite from July 2019
+* Python 2.7.16
+* Python 3.7.3
+* PHP 7.3.11
 
 Changelog 10.1.7
 --
 New:
-All python packages are now installed for the smarthome user in its home directory
-Node-Red pre-installed
+* All python packages are now installed for the smarthome user in its home directory
+* Node-Red pre-installed
 
 Updated:
-SmarthomeNG 1.7
-smartVISU 2.9 final release (folders have changed!)
-Raspbian Buster lite from February 2020 with recent python version
-system_update now installs python module updates correctly into the smarthome users home directory
+* SmarthomeNG 1.7
+* smartVISU 2.9 final release (folders have changed!)
+* Raspbian Buster lite from February 2020 with recent python version
 
 Fixed:
-several fixes and improvements to the setup_all process
-
+* several fixes and improvements to the setup_all process
+* system_update now installs python module updates correctly into the smarthome users home directory
