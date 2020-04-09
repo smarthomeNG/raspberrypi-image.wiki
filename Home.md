@@ -268,5 +268,3 @@ system_update now installs python module updates correctly into the smarthome us
 Fixed:
 several fixes and improvements to the setup_all process
 
-[[members limit=20]]
-[[download_button]]
