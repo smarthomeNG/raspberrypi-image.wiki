@@ -5,42 +5,42 @@ General
 You get the newest Image file here: https://github.com/smarthomeNG/raspberrypi-image/releases
 In case the image is not just one single ZIP file: Download both .001 and .002 files and unzip. On Windows it is recommended to use 7zip - rightclick the 001 File and choose "Extract here"
 
-**Base:**
+#### **Base:**
 Raspbian lite. Version is depending on image version. See changelog below.
 
 German UTF-8 locale is activated by default. On English keyboards y is z.
 
-**Python:**
+#### **Python:**
  Version is depending on image version. See changelog below.
 
-**Compatibility**
+#### **Compatibility**
 Raspberry Pi 1 B+, Raspberry Pi 2, Raspberry Pi 3, Raspberry Pi 4
 When using a monitor you might need to uncomment the line hdmi_drive=2 in /boot/config.txt
 
 
-**Login**
+#### **Login**
 Standard user: smarthome
 Password: *none*
 
 You can also login as user root with password root, although this is not recommended.
 
-**Security**
+#### **Security**
 Avoid direct access to your Pi from outside under any curcumstances! Use the openVPN package that is already included in the image to secure your connection. You can also setup a reverse proxy to access VISU and more from outside securely on port 443.
 
 By default root login for ssh and sftp is enabled for convenience reasons. Consider disabling it for increased security. It's also recommended to create SSH certificates to enable direct passwordless access as smarthome or root user while providing the best possible security layer. Certificates should be created automatically on first boot, but you need to configure ssh manually.
 
-**Liability Disclaimer**
+#### **Liability Disclaimer**
 The providers of the software packages as well as of this image file can not be hold responsible for any damage.
 
-Python Packages
---
+
+## Python Packages
 All dependencies for SmarthomeNG including plugins are installed plus some additional packages like pymysql, awake, etc.
 List all installed packages with **pip3 list**
 
 Install additional packages as smarthome user: **pip3 --user install PACKAGENAME**
 
-Smarthome NG
---
+
+## Smarthome NG
 Version 1.7 stable can be found in /usr/local/smarthome. 
 
 **Smarthome Admin Tool** is accessible in your browser with IP-ADRESS/admin
@@ -48,8 +48,8 @@ Version 1.7 stable can be found in /usr/local/smarthome.
 How to update (on Images >= 2.2):
 **system_update**
 
-SmartVISU
---
+
+## SmartVISU
 Smartvisu 2.8 is installed in /var/www/html/smartvisu2.8
 Smartvisu 2.9 is installed in /var/www/html/smartvisu
 Configure it in the browser via IP-ADDRESS/smartvisu
