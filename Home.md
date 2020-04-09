@@ -109,21 +109,21 @@ The following services are installed but have to be activated and started with *
 Service | Description | Config File(s)
 ---|---|---
 [NFS](NFS) | Access your files from anywhere without login | /etc/exports
-[lircd] | Use infrared capabilities | /etc/lirc/lirc_options.conf
-[susvd] | If you use an emergency battery system from [S.USV](http://www.s-usv.de/susv_pibasic_en.html) | /opt/susvd
-[monit] | Monitoring Service to restart failed services, etc. | /etc/monit/monitrc
-[logcheck] | Monitoring Service that analyzes log files every hour | /etc/logcheck/logcheck.logfiles
-[exim4] | Mail Server | dpkg-reconfigure exim4-config; /etc/email-addresses, /etc/aliases and /etc/exim4/passwd.client
-[squeezelite] | Headless Player for Logitech Squeezebox | /usr/local/bin/squeezelite.sh
-[watchdog] | Auto restart system on overload | /etc/watchdog.conf
-[freeradius] | Network authentication service | /etc/freeradius
-[openvpn] | Connect to your Pi from outside securely | /etc/openvpn/server.conf, etc.
-[1Wire] | OneWire Server | /etc/owfs.conf
-[mysql] | MySQL plus phpmyadmin | mysql client, /etc/mysql/debian.cnf
-[mysql xtrabackup] | MySQL Backup Tool from Percona | /etc/cron.d/mysql_backup
-[mosquitto] | MQTT Broker Service | /etc/mosquitto/mosquitto.conf
-[ufw] | Uncomplicated Firewall | /etc/ufw/user.rules
-[nodered] | Node-Red | http://IP/nodered
+[lircd](lircd) | Use infrared capabilities | /etc/lirc/lirc_options.conf
+[susvd](susvd) | If you use an emergency battery system from [S.USV](http://www.s-usv.de/susv_pibasic_en.html) | /opt/susvd
+[monit](monit) | Monitoring Service to restart failed services, etc. | /etc/monit/monitrc
+[logcheck](logcheck) | Monitoring Service that analyzes log files every hour | /etc/logcheck/logcheck.logfiles
+[exim4](exim4) | Mail Server | dpkg-reconfigure exim4-config; /etc/email-addresses, /etc/aliases and /etc/exim4/passwd.client
+[squeezelite](squeezelite) | Headless Player for Logitech Squeezebox | /usr/local/bin/squeezelite.sh
+[watchdog](watchdog) | Auto restart system on overload | /etc/watchdog.conf
+[freeradius](freeradius) | Network authentication service | /etc/freeradius
+[openvpn](openvpn) | Connect to your Pi from outside securely | /etc/openvpn/server.conf, etc.
+[1Wire](1Wire) | OneWire Server | /etc/owfs.conf
+[mysql](mysql) | MySQL plus phpmyadmin | mysql client, /etc/mysql/debian.cnf
+[mysql xtrabackup](sqlbackup) | MySQL Backup Tool from Percona | /etc/cron.d/mysql_backup
+[mosquitto](mosquitto) | MQTT Broker Service | /etc/mosquitto/mosquitto.conf
+[ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
+[nodered](nodered) | Node-Red | http://IP/nodered
 
 
 Changelog Release 2.0
