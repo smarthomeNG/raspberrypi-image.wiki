@@ -123,7 +123,7 @@ Service | Description | Config File(s)
 [mysql xtrabackup](sqlbackup) | MySQL Backup Tool from Percona | /etc/cron.d/mysql_backup
 [mosquitto](mosquitto) | MQTT Broker Service | /etc/mosquitto/mosquitto.conf
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
-[nodered](nodered) | Node-Red | http://IP/nodered
+[nodered](nodered) | Node-Red | http:\//IP/nodered
 
 
 Changelog Release 2.0
