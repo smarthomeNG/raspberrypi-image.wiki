@@ -143,17 +143,105 @@ Service | Description | Config File(s)
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 
-
-Changelog Release 2.0
+Changelog 10.1.7
 --
-* started from scratch with a new Debian Stretch image and new setup based on [full installation manual](https://www.smarthomeNG.de/user/installation/komplettanleitung/komplettanleitung.html).
+New:
+* All python packages are now installed for the smarthome user in its home directory
+* Node-Red pre-installed
 
-Changelog Release 2.0.1
+Updated:
+* SmarthomeNG 1.7
+* smartVISU 2.9 final release (folders have changed!)
+* Raspbian Buster lite from February 2020 with recent python version
+
+Fixed:
+* several fixes and improvements to the setup_all process
+* system_update now installs python module updates correctly into the smarthome users home directory
+
+Changelog 10.1.6.1
 --
-* bunch of minor (mostly cosmetic) tweaks
-* installation of mysql client and server (service disabled by default)
+New:
+* possibility to install node-red via setup_nodered.sh
 
-Changelog Release 2.1
+Updated:
+* SmarthomeNG 1.6.1 (Plugin Update Release)
+* Raspbian Buster lite from July 2019
+* Python 2.7.16
+* Python 3.7.3
+* PHP 7.3.11
+
+Changelog 2.3 / 9.1.x
+--
+New:
+
+* installed fail2ban to ban eval IP addresses trying to connect to the web server
+* Installed  unattanded upgrades (inactive by default)
+* Additional package for eibd. Optional use of eibd instead of knxd
+* Installed additional packages: atop, snmp, python knx
+* Fixed logrotate for watchdog, openvpn and influxdb
+* Possibility to backup and restore the system configuration via setup_all and setup_backup.sh / setup_restore.sh
+
+Updated:
+
+* Updated system and python modules
+* Updated several packages and executables
+* Installed SmarthomeNG 1.6 (core and plugins)
+* Updated smartVISU 2.9
+* Disabled Swap file by default
+* Updated setup_all to change hostname and swapfile size.
+* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip) from April 2019
+
+Changed/Fixed:
+
+* small tweaks
+
+Changelog 2.2
+--
+New:
+
+* nginx instead of Apache as webserver (and reverse proxy)
+* system_update script to update packages and SmarthomeNG, SmartVISU
+* setup_all Script to easily configure and setup services like openvpn, reverse proxy, etc.
+* Ansible, including playbooks to install influxdb, grafana or homebridge (Raspi 3 only)
+* Uncomplicated Firewall
+
+Updated:
+
+* Updated system and python modules
+* Updated several packages and executables
+* Installed SmarthomeNG 1.5.1 (core and plugins)
+* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-06-29/2018-06-27-raspbian-stretch-lite.zip) from June 2018
+
+Changed/Fixed:
+
+* small tweaks
+
+Changelog 2.1.2
+--
+New:
+
+* installed telnet (again) to use the command line interface plugin from smarthomeNG
+* Installed newest Percona xtrabackup for mysql database (see service description: [mysql xtrabackup])
+* Installed Python Scripts for automatic MySQL backup
+
+Updated:
+
+* Updated system including smartvisu 2.9
+* Installed SmarthomeNG 1.4.1 (core and plugins)
+* squeezelite 18.7.1052 update
+* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-03-14/2018-03-13-raspbian-stretch-lite.zip) from March 2018
+
+Changed/Fixed:
+
+* Fixed problems with release 2.1.1 which wasn't bootable
+* Deleted the empty last line from /etc/lirc/lirc_options.conf to use lirc
+* changed default log of mosquitto service to /var/log/mosquitto/mosquitto.log
+* Deleted useless old modules folders
+* Created symlink to mysql config in /etc/mysql/conf.d to successfully run xtrabackup
+* Backup for mysql is running automatically every hour. Disable by changing fily mysql_backup in /etc/cron.hourly
+* small tweaks
+
+Changelog 2.1
 --
 New:
 
@@ -181,107 +269,6 @@ Changed/Fixed:
 * Change lirc option to listen to IP connections. Now it works with the new lirc plugin.
 * Add sshd and maybe other services to monitrc
 
-Changelog 2.1.1
+Changelog 2.0
 --
-New:
-
-* Make an image that doesn't work (yikes!)
-
-
-Changelog 2.1.2
---
-New:
-
-* installed telnet (again) to use the command line interface plugin from smarthomeNG
-* Installed newest Percona xtrabackup for mysql database (see service description: [mysql xtrabackup])
-* Installed Python Scripts for automatic MySQL backup
-
-Updated:
-
-* Updated system including smartvisu 2.9
-* Installed SmarthomeNG 1.4.1 (core and plugins)
-* squeezelite 18.7.1052 update
-* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-03-14/2018-03-13-raspbian-stretch-lite.zip) from March 2018
-
-Changed/Fixed:
-
-* Fixed problems with release 2.1.1 which wasn't bootable
-* Deleted the empty last line from /etc/lirc/lirc_options.conf to use lirc
-* changed default log of mosquitto service to /var/log/mosquitto/mosquitto.log
-* Deleted useless old modules folders
-* Created symlink to mysql config in /etc/mysql/conf.d to successfully run xtrabackup
-* Backup for mysql is running automatically every hour. Disable by changing fily mysql_backup in /etc/cron.hourly
-* small tweaks
-
-Changelog 2.2
---
-New:
-
-* nginx instead of Apache as webserver (and reverse proxy)
-* system_update script to update packages and SmarthomeNG, SmartVISU
-* setup_all Script to easily configure and setup services like openvpn, reverse proxy, etc.
-* Ansible, including playbooks to install influxdb, grafana or homebridge (Raspi 3 only)
-* Uncomplicated Firewall
-
-Updated:
-
-* Updated system and python modules
-* Updated several packages and executables
-* Installed SmarthomeNG 1.5.1 (core and plugins)
-* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-06-29/2018-06-27-raspbian-stretch-lite.zip) from June 2018
-
-Changed/Fixed:
-
-* small tweaks
-
-Changelog 2.3 / 9.1.x
---
-New:
-
-* installed fail2ban to ban eval IP addresses trying to connect to the web server
-* Installed  unattanded upgrades (inactive by default)
-* Additional package for eibd. Optional use of eibd instead of knxd
-* Installed additional packages: atop, snmp, python knx
-* Fixed logrotate for watchdog, openvpn and influxdb
-* Possibility to backup and restore the system configuration via setup_all and setup_backup.sh / setup_restore.sh
-
-Updated:
-
-* Updated system and python modules
-* Updated several packages and executables
-* Installed SmarthomeNG 1.6 (core and plugins)
-* Updated smartVISU 2.9
-* Disabled Swap file by default
-* Updated setup_all to change hostname and swapfile size.
-* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2019-04-09/2019-04-08-raspbian-stretch-lite.zip) from April 2019
-
-Changed/Fixed:
-
-* small tweaks
-
-Changelog 10.1.6.1
---
-New:
-* possibility to install node-red via setup_nodered.sh
-
-Updated:
-* SmarthomeNG 1.6.1 (Plugin Update Release)
-* Raspbian Buster lite from July 2019
-* Python 2.7.16
-* Python 3.7.3
-* PHP 7.3.11
-
-Changelog 10.1.7
---
-New:
-* All python packages are now installed for the smarthome user in its home directory
-* Node-Red pre-installed
-
-Updated:
-* SmarthomeNG 1.7
-* smartVISU 2.9 final release (folders have changed!)
-* Raspbian Buster lite from February 2020 with recent python version
-
-Fixed:
-* several fixes and improvements to the setup_all process
-* system_update now installs python module updates correctly into the smarthome users home directory
+* started from scratch with a new Debian Stretch image and new setup based on [full installation manual](https://www.smarthomeNG.de/user/installation/komplettanleitung/komplettanleitung.html).
