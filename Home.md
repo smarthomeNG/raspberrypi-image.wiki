@@ -15,6 +15,7 @@ German UTF-8 locale is activated by default. On English keyboards y is z.
 
 #### **Compatibility**
 Raspberry Pi 1 B+, Raspberry Pi 2, Raspberry Pi 3, Raspberry Pi 4
+
 When using a monitor you might need to uncomment the line hdmi_drive=2 in /boot/config.txt
 
 
@@ -25,7 +26,7 @@ Password: *none*
 You can also login as user root with password root, although this is not recommended.
 
 #### **Security**
-Avoid direct access to your Pi from outside under any curcumstances! Use the openVPN package that is already included in the image to secure your connection. You can also setup a reverse proxy to access VISU and more from outside securely on port 443.
+Avoid direct access to your Pi from outside under any circumstances! Use the openVPN package that is already included in the image to secure your connection. You can also setup a reverse proxy to access VISU and more from outside securely on port 443.
 
 By default root login for ssh and sftp is enabled for convenience reasons. Consider disabling it for increased security. It's also recommended to create SSH certificates to enable direct passwordless access as smarthome or root user while providing the best possible security layer. Certificates should be created automatically on first boot, but you need to configure ssh manually.
 
@@ -51,8 +52,11 @@ How to update (on Images >= 2.2):
 
 ## SmartVISU
 Smartvisu 2.8 is installed in /var/www/html/smartvisu2.8
+
 Smartvisu 2.9 is installed in /var/www/html/smartvisu
+
 Configure it in the browser via IP-ADDRESS/smartvisu
+
 
 How to update (on Images >= 2.2):
 **system_update**
@@ -63,9 +67,10 @@ Installation and configuration
 2. It's recommended to run your system on a USB stick. Burn this image or copy your SD card on a stick. The procedure depends on your Raspberry Pi version:
 o Raspi <=2: On your SD card that still needs to be put in your Pi replace in *boot/cmdline.txt* the *root=..* entry with *root=/dev/sda2* If you have other USB sticks connected you need to use the PARTUUID. 
 o Raspi 3: echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt && reboot
-o Raspi >=3+: just plug in your USB stick. You might need to update the files in the boot partition with https://sourceforge.net/projects/smarthomeng-raspi-image/files/Release2/RaspiBoot3Bplus.zip/download
+o Raspi >=3+: just plug in your USB stick.
 3. Run **setup_all** to enable/disable/install or configure services, to expand your file system and change languages. BE AWARE: On English keyboards german y is z.
 4. Update SmarthomeNG configuration with your own:
+
 *etc/plugin.yaml
 etc/logic.yaml
 etc/logging.yaml
@@ -73,22 +78,34 @@ etc/smarthome.yaml
 logics/\*
 items/\**
 Be aware to change the editor of your choice to save **line endings** in LINUX style and the text itself as **UTF-8**!!!
+
 In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](http://smarthomeng.de/user/konfiguration/items/initiale_itemkonfiguration.html)
 5. You can transfer files to your Raspberry Pi using one of these methods or directly edit files on the Raspi using **nano**:
+
 a) SFTP, Port 22. Login: smarthome, Password: none. Using WinSCP, FileZilla, etc.
+
 b) NFS: Enable the service on your Pi with **sudo systemctl enable nfs-server && sudo systemctl start nfs-server**
 To access your directories from a remote PC, see [NFS]
+
 c) Samba: Connect to your Pi like you would connect to any other network drive. Username and password are smarthome
+
 d) SSH: Connect to your Raspberry Pi with **ssh smarthome@SmarthomeNG.local** and use nano to edit files manually.
+
 e) Copy via USB stick. **mkdir /mnt/usb && mount /dev/sda1 /mnt/usb**
+
 6. Change the file */etc/knxd.ini* or */etc/knxd.conf* depending on your setup and knxd version. See also: [official knxd Wiki](https://github.com/knxd/knxd/wiki)
+
 7. reboot
+
 
 Debugging
 --
 a) Type **sh.log** or **sh.error** in your command line to see the most recent SmarthomeNG log in realtime. The full log can be found in the directory */usr/local/smarthome/var/log*. You can change log levels based on plugins, etc. in the file  */usr/local/smarthome/etc/logging.yaml*
+
 b) To debug other services see their respective log file in /var/log or the global log /var/log/syslog. You can also use services like logcheck, monit, monitgraph, etc. to monitor your system. Just enable them. **systemctl status SERVICENAME** is also a good idea, as well as **journalctl -xe**
+
 c) To debug knxd you can use **knxtool groupswrite ip:localhost 0/0/1 0** Change the group address 0/0/1 respectively suiting your setup.
+
 
 Services
 --
