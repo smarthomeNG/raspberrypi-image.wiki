@@ -97,12 +97,12 @@ The following services are installed and running. You might update their configu
 Service | Description | Config File(s)
 ---|---|---
 systemd-timesyncd | Automatic timesync |-
-[knxd](KNXD) | KNX Bus Connection | /etc/knxd.ini or /etc/knxd.conf
-[ssh](https://github.com/smarthomeNG/raspberrypi-image/blob/master/doc/doc_ssh.md) | Console access via Port 22 | /etc/ssh/sshd_config
-[rsyslog](https://github.com/smarthomeNG/raspberrypi-image/blob/master/doc/doc_rsyslog.md) | System Logging | /etc/rsyslog.conf
-[Samba](https://github.com/smarthomeNG/raspberrypi-image/blob/master/doc/doc_samba.md) | Access your files from anywhere | /etc/samba/smb.conf
-[apache2](https://github.com/smarthomeNG/raspberrypi-image/blob/master/doc/doc_apache2.md) (Image < 2.2) | Webserver | /etc/apache2/apache2.conf 
-[nginx](https://github.com/smarthomeNG/raspberrypi-image/blob/master/doc/doc_nginx.md)  (Image >= 2.2)| Webserver | /etc/nginx/nginx.conf, /etc/nginx/sites-available/default
+[knxd](knxd) | KNX Bus Connection | /etc/knxd.ini or /etc/knxd.conf
+[ssh](ssh) | Console access via Port 22 | /etc/ssh/sshd_config
+[rsyslog](rsyslog) | System Logging | /etc/rsyslog.conf
+[Samba](samba) | Access your files from anywhere | /etc/samba/smb.conf
+[apache2](apache2) (Image < 2.2) | Webserver | /etc/apache2/apache2.conf 
+[nginx](nginx)  (Image >= 2.2)| Webserver | /etc/nginx/nginx.conf, /etc/nginx/sites-available/default
 
 The following services are installed but have to be activated and started with **sudo systemctl enable SERVICE && sudo systemctl start SERVICE** or via the **setup_all** script
 
