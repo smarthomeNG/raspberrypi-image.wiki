@@ -73,7 +73,7 @@ etc/smarthome.yaml
 logics/\*
 items/\**
 Be aware to change the editor of your choice to save **line endings** in LINUX style and the text itself as **UTF-8**!!!
-In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](http://smarthomeng.de/user/konfiguration/initiale_itemkonfiguration.html)
+In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](http://smarthomeng.de/user/konfiguration/items/initiale_itemkonfiguration.html)
 5. You can transfer files to your Raspberry Pi using one of these methods or directly edit files on the Raspi using **nano**:
 a) SFTP, Port 22. Login: smarthome, Password: none. Using WinSCP, FileZilla, etc.
 b) NFS: Enable the service on your Pi with **sudo systemctl enable nfs-server && sudo systemctl start nfs-server**
