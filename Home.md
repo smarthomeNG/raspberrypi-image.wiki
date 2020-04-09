@@ -128,7 +128,6 @@ Service | Description | Config File(s)
 ---|---|---
 [nfs](nfs) | Access your files from anywhere without login | /etc/exports
 [lircd](lircd) | Use infrared capabilities | /etc/lirc/lirc_options.conf
-[susvd](susvd) | If you use an emergency battery system from [S.USV](http://www.s-usv.de/susv_pibasic_en.html) | /opt/susvd
 [monit](monit) | Monitoring Service to restart failed services, etc. | /etc/monit/monitrc
 [logcheck](logcheck) | Monitoring Service that analyzes log files every hour | /etc/logcheck/logcheck.logfiles
 [exim4](exim4) | Mail Server | dpkg-reconfigure exim4-config; /etc/email-addresses, /etc/aliases and /etc/exim4/passwd.client
