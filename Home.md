@@ -142,20 +142,21 @@ Service | Description | Config File(s)
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 
-Changelog 10.1.7
+Changelog 10.1.7.1
 --
 New:
 * All python packages are now installed for the smarthome user in its home directory
 * Node-Red pre-installed
 
 Updated:
-* SmarthomeNG 1.7
-* smartVISU 2.9 final release (folders have changed!)
+* SmarthomeNG 1.7.1
+* smartVISU 2.9.1 final release (folders have changed!)
 * Raspbian Buster lite from February 2020 with recent python version
 
 Fixed:
 * several fixes and improvements to the setup_all process
 * system_update now installs python module updates correctly into the smarthome users home directory
+* Service files for PHP and 1Wire fixed.
 
 Changelog 10.1.6.1
 --
