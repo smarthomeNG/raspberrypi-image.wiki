@@ -142,6 +142,20 @@ Service | Description | Config File(s)
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 
+Changelog 10.1.x
+--
+Updated:
+* SmarthomeNG 1.x
+* smartVISU 2.9.x
+* Python modules
+* Raspbian Buster lite from May 2020 with recent python version
+* nginx config improvements
+
+Fixed:
+* fixed problem with backup script
+* improved system_update script permission settings
+
+
 Changelog 10.1.7.1
 --
 New:
