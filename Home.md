@@ -153,13 +153,19 @@ Updated:
 * smartVISU 2.9.x
 * Python modules
 * Raspberry Pi OS Buster lite from December 2020 with recent python version
-* nginx config improvements
-
+* Squeezelite
+* nginx config improvements (e.g. include /plugin/ folder)
+* fail2ban jail for 404 errors
+* logcheck rules improved and put in separate local-* files
+* ssh is not possible as root user anymore
 
 Fixed:
 * fixed problem with backup script
 * improved system_update script permission settings
 * allow numbers in URL for creating certs
+* lirc package is now patched for raspberry pi. Update is prevented.
+* smarthome service improved so automatic restart is now possible
+* mysql backup and other scripts
 
 
 Changelog 10.1.7.1
