@@ -144,16 +144,22 @@ Service | Description | Config File(s)
 
 Changelog 10.1.x
 --
+New:
+* Python 3.8.6 is installed and standard python3 version
+* Some new packages like whois, etc.
+
 Updated:
 * SmarthomeNG 1.x
 * smartVISU 2.9.x
 * Python modules
-* Raspbian Buster lite from May 2020 with recent python version
+* Raspberry Pi OS Buster lite from December 2020 with recent python version
 * nginx config improvements
+
 
 Fixed:
 * fixed problem with backup script
 * improved system_update script permission settings
+* allow numbers in URL for creating certs
 
 
 Changelog 10.1.7.1
