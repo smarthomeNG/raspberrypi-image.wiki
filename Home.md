@@ -6,7 +6,7 @@ You get the newest Image file here: https://github.com/smarthomeNG/raspberrypi-i
 In case the image is not just one single ZIP file: Download both .001 and .002 files and unzip. On Windows it is recommended to use 7zip - rightclick the 001 File and choose "Extract here"
 
 #### **Base:**
-Raspbian lite. Version is depending on image version. See changelog below.
+Raspberry Pi OS lite. Version is depending on image version. See changelog below.
 
 German UTF-8 locale is activated by default. On English keyboards y is z.
 
@@ -42,7 +42,7 @@ Install additional packages as smarthome user: **pip3 --user install PACKAGENAME
 
 
 ## Smarthome NG
-Version 1.7 stable can be found in /usr/local/smarthome. 
+Latest stable version can be found in /usr/local/smarthome. 
 
 **Smarthome Admin Tool** is accessible in your browser with IP-ADRESS/admin
 
@@ -50,10 +50,10 @@ How to update (on Images >= 2.2):
 **system_update**
 
 
-## SmartVISU
-Smartvisu 2.8 is installed in /var/www/html/smartvisu2.8
+## smartvisu
+smartvisu 2.8 is installed in /var/www/html/smartvisu2.8
 
-Smartvisu 2.9 is installed in /var/www/html/smartvisu
+Latest smartvisu is installed in /var/www/html/smartvisu
 
 Configure it in the browser via IP-ADDRESS/smartvisu
 
@@ -142,17 +142,17 @@ Service | Description | Config File(s)
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 
-Changelog 10.1.x
+Changelog 10.1.8.1
 --
 New:
 * Python 3.8.6 is installed and standard python3 version
 * Some new packages like whois, etc.
 
 Updated:
-* SmarthomeNG 1.x
-* smartVISU 2.9.x
+* SmarthomeNG 1.8.1
+* smartVISU 3.0
 * Python modules
-* Raspberry Pi OS Buster lite from December 2020 with recent python version
+* Raspberry Pi OS Buster lite from January 2021
 * Squeezelite
 * nginx config improvements (e.g. include /plugin/ folder)
 * fail2ban jail for 404 errors
