@@ -151,6 +151,7 @@ New:
 Updated:
 * SmarthomeNG 1.8.1
 * smartVISU 3.0
+* knxd 0.14.41
 * Python modules
 * Raspberry Pi OS Buster lite from January 2021
 * Squeezelite
