@@ -142,6 +142,18 @@ Service | Description | Config File(s)
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 
+Changelog 10.1.8.2
+--
+New:
+* Logging of some services is changed: consistent timestamp, separate log files
+
+Updated:
+* SmarthomeNG 1.8.2
+* smartVISU 3.0.1
+
+Fixed:
+* fixed missing knxd deb files for downgrading
+
 Changelog 10.1.8.1
 --
 New:
