@@ -153,6 +153,7 @@ Updated:
 * smartVISU 3.0.1
 * Squeezelite
 * Some logcheck and monit improvements
+* Most recent GeoIP database for nginx
 
 Fixed:
 * fixed missing knxd deb files for downgrading
