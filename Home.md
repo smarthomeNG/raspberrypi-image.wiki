@@ -152,10 +152,12 @@ Updated:
 * SmarthomeNG 1.8.2
 * smartVISU 3.0.1
 * Squeezelite
+* Some logcheck and monit improvements
 
 Fixed:
 * fixed missing knxd deb files for downgrading
 * standard knxd is now debian buster version again as compiled version was not reliable enough
+* openvpn service is now masked to avoid unwanted automatic restarts
 
 Changelog 10.1.8.1
 --
