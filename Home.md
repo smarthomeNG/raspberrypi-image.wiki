@@ -28,7 +28,7 @@ You can also login as user root with password root, although this is not recomme
 #### **Security**
 Avoid direct access to your Pi from outside under any circumstances! Use the openVPN package that is already included in the image to secure your connection. You can also setup a reverse proxy to access VISU and more from outside securely on port 443.
 
-By default root login for ssh and sftp is enabled for convenience reasons. Consider disabling it for increased security. It's also recommended to create SSH certificates to enable direct passwordless access as smarthome or root user while providing the best possible security layer. Certificates should be created automatically on first boot, but you need to configure ssh manually.
+By default the smarthome user can "sudo" all commands without passwords. Consider changing that for increased security. It's also recommended to create SSH certificates to enable direct passwordless access as smarthome or root user while providing the best possible security layer. Certificates should be created automatically on first boot, but you need to configure ssh manually.
 
 #### **Liability Disclaimer**
 The providers of the software packages as well as of this image file can not be hold responsible for any damage.
