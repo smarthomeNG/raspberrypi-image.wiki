@@ -142,6 +142,22 @@ Service | Description | Config File(s)
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 
+Changelog 11.1.9.1
+--
+New:
+* Logging of some services is changed: consistent timestamp, separate log files
+* loki and promtail get installed if you install grafana. This is useful for checking logfiles
+
+Updated:
+* SmarthomeNG 1.9.1
+* smartVISU 3.2.1
+* Debian bullseye
+* Some logcheck and other improvements
+* Most recent GeoIP database for nginx
+
+Fixed:
+* some system setup scripts got improved/fixed
+
 Changelog 10.1.8.2
 --
 New:
