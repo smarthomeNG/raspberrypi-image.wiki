@@ -142,6 +142,13 @@ Service | Description | Config File(s)
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 
+Changelog 11.1.9.2
+--
+Updated:
+* SmarthomeNG 1.9.2
+* Debian bullseye
+* Some logcheck and other improvements
+
 Changelog 11.1.9.1
 --
 New:
