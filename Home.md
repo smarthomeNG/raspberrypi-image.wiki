@@ -149,6 +149,9 @@ Updated:
 * Debian bullseye
 * Some logcheck and other improvements
 
+Fixed:
+* Github Clone is based on https and not git anymore, makes pulls work again
+
 Changelog 11.1.9.1
 --
 New:
