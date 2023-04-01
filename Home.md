@@ -7,6 +7,7 @@ Use 7zip or similar to extract the file.
 
 #### **Base:**
 Raspberry Pi OS lite. Version is depending on image version.  Recent images are 64 bit only! See changelog below.
+All setup steps of the image can be seen and reproduced in the ansible Repo: https://github.com/smarthomeNG/ansible
 
 German UTF-8 locale is activated by default. On English keyboards y is z.
 
@@ -118,8 +119,7 @@ systemd-timesyncd | Automatic timesync |-
 [ssh](ssh) | Console access via Port 22 | /etc/ssh/sshd_config
 [rsyslog](rsyslog) | System Logging | /etc/rsyslog.conf
 [Samba](samba) | Access your files from anywhere | /etc/samba/smb.conf
-[apache2](apache2) (Image < 2.2) | Webserver | /etc/apache2/apache2.conf 
-[nginx](nginx)  (Image >= 2.2)| Webserver | /etc/nginx/nginx.conf, /etc/nginx/sites-available/default
+[nginx](nginx) | Webserver | /etc/nginx/nginx.conf, /etc/nginx/sites-available/default
 
 The following services are installed but have to be activated and started with **sudo systemctl enable SERVICE && sudo systemctl start SERVICE** or via the **setup_all** script
 
