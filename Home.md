@@ -3,10 +3,10 @@ General
 --
 
 You get the newest Image file here: https://github.com/smarthomeNG/raspberrypi-image/releases
-In case the image is not just one single ZIP file: Download both .001 and .002 files and unzip. On Windows it is recommended to use 7zip - rightclick the 001 File and choose "Extract here"
+Use 7zip or similar to extract the file.
 
 #### **Base:**
-Raspberry Pi OS lite. Version is depending on image version. See changelog below.
+Raspberry Pi OS lite. Version is depending on image version.  Recent images are 64 bit only! See changelog below.
 
 German UTF-8 locale is activated by default. On English keyboards y is z.
 
@@ -14,10 +14,8 @@ German UTF-8 locale is activated by default. On English keyboards y is z.
  Version is depending on image version. See changelog below.
 
 #### **Compatibility**
-Raspberry Pi 1 B+, Raspberry Pi 2, Raspberry Pi 3, Raspberry Pi 4
-
-When using a monitor you might need to uncomment the line hdmi_drive=2 in /boot/config.txt
-
+Images <= 1.9.2: Raspberry Pi 1 B+, Raspberry Pi 2, Raspberry Pi 3, Raspberry Pi 4
+Images >= 1.9.3: Raspberry Pi 3, Raspberry Pi 4
 
 #### **Login**
 Standard user: smarthome
@@ -35,9 +33,10 @@ The providers of the software packages as well as of this image file can not be 
 
 
 ## Python Packages
-All dependencies for SmarthomeNG including plugins are installed plus some additional packages like pymysql, awake, etc.
+All dependencies for SmarthomeNG are installed plus some additional packages like pymysql, awake, etc.
 List all installed packages with **pip3 list**
 
+Let shng install needed modules automatically on startup.
 Install additional packages as smarthome user: **pip3 --user install PACKAGENAME**
 
 
@@ -46,7 +45,7 @@ Latest stable version can be found in /usr/local/smarthome.
 
 **Smarthome Admin Tool** is accessible in your browser with IP-ADRESS/admin
 
-How to update (on Images >= 2.2):
+How to update:
 **system_update**
 
 
@@ -58,12 +57,12 @@ Latest smartvisu is installed in /var/www/html/smartvisu
 Configure it in the browser via IP-ADDRESS/smartvisu
 
 
-How to update (on Images >= 2.2):
+How to update:
 **system_update**
 
 Installation and configuration
 --
-1. "Burn" the image on a SD card using win32DiskImager, PiFiller, Etcher, etc. on a SD card with minimum 8GB. The larger the better.
+1. "Burn" the image on a SD card using win32DiskImager, PiFiller, Etcher, Raspberry Pi Imager, etc. on a SD card or USB stick (see below) with minimum 8GB. The larger the better.
 2. It's recommended to run your system on a USB stick. Burn this image or copy your SD card on a stick. The procedure depends on your Raspberry Pi version:
 o Raspi <=2: On your SD card that still needs to be put in your Pi replace in *boot/cmdline.txt* the *root=..* entry with *root=/dev/sda2* If you have other USB sticks connected you need to use the PARTUUID. 
 o Raspi 3: echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt && reboot
@@ -137,10 +136,27 @@ Service | Description | Config File(s)
 [openvpn](openvpn) | Connect to your Pi from outside securely | /etc/openvpn/server.conf, etc.
 [1Wire](1Wire) | OneWire Server | /etc/owfs.conf
 [mysql](mysql) | MySQL plus phpmyadmin | mysql client, /etc/mysql/debian.cnf
-[mysql xtrabackup](sqlbackup) | MySQL Backup Tool from Percona | /etc/cron.d/mysql_backup
 [mosquitto](mosquitto) | MQTT Broker Service | /etc/mosquitto/mosquitto.conf
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
+
+Changelog 11.1.9.5
+--
+Updated:
+* SmarthomeNG 1.9.5
+* SmartVISU 3.3.1
+* Debian bullseye 64bit lite from February 2023
+* Some logcheck, monit and other improvements
+* xtrabackup Scripts removed
+* Some more apt and python packages installed
+* EasyRSA updated to 3.1.2
+* PHP 8.2
+* Lirc updated and improved
+
+Fixed:
+* Github Update now possible without warnings about directory permissions
+* Loki and Promtail issues fixed; Service disabled by default
+* Issues with luacrypto for reverse proxy
 
 Changelog 11.1.9.2
 --
@@ -241,7 +257,7 @@ Updated:
 * Python 3.7.3
 * PHP 7.3.11
 
-Changelog 2.3 / 9.1.x
+Changelog 2.3 / 9.1.6
 --
 New:
 
@@ -265,81 +281,3 @@ Updated:
 Changed/Fixed:
 
 * small tweaks
-
-Changelog 2.2
---
-New:
-
-* nginx instead of Apache as webserver (and reverse proxy)
-* system_update script to update packages and SmarthomeNG, SmartVISU
-* setup_all Script to easily configure and setup services like openvpn, reverse proxy, etc.
-* Ansible, including playbooks to install influxdb, grafana or homebridge (Raspi 3 only)
-* Uncomplicated Firewall
-
-Updated:
-
-* Updated system and python modules
-* Updated several packages and executables
-* Installed SmarthomeNG 1.5.1 (core and plugins)
-* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-06-29/2018-06-27-raspbian-stretch-lite.zip) from June 2018
-
-Changed/Fixed:
-
-* small tweaks
-
-Changelog 2.1.2
---
-New:
-
-* installed telnet (again) to use the command line interface plugin from smarthomeNG
-* Installed newest Percona xtrabackup for mysql database (see service description: [mysql xtrabackup])
-* Installed Python Scripts for automatic MySQL backup
-
-Updated:
-
-* Updated system including smartvisu 2.9
-* Installed SmarthomeNG 1.4.1 (core and plugins)
-* squeezelite 18.7.1052 update
-* [Raspbian "stretch lite"](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2018-03-14/2018-03-13-raspbian-stretch-lite.zip) from March 2018
-
-Changed/Fixed:
-
-* Fixed problems with release 2.1.1 which wasn't bootable
-* Deleted the empty last line from /etc/lirc/lirc_options.conf to use lirc
-* changed default log of mosquitto service to /var/log/mosquitto/mosquitto.log
-* Deleted useless old modules folders
-* Created symlink to mysql config in /etc/mysql/conf.d to successfully run xtrabackup
-* Backup for mysql is running automatically every hour. Disable by changing fily mysql_backup in /etc/cron.hourly
-* small tweaks
-
-Changelog 2.1
---
-New:
-
-* Install mqtt broker (mosquitto 1.4.14) and python module
-* Install pydev python package for easier logics remote development
-* Update Script for smarthomeNG and smartVISU2.9 including owner and permission changes
-
-Updated:
-
-* Install SmarthomeNG 1.4
-* Start with new Debian Stretch Lite image from November 2017 and updated packages from Dec 19th 2017
-* Update Kernel to 0.5.70
-* Update smartVISU2.9 to newest version
-* Update knxd to 0.14.19-2
-
-Changed/Fixed:
-
-* Correctly initialize mysqlinit to set up database and smarthome users
-* Change ruamel.yaml version to 0.15.0
-* Uninstall astral and yolk modules, not needed
-* Change Owner of smartVISU to smarthome; change file permissions accordingly to 775
-* Change samba config accordingly
-* Empty user and password for backend plugin
-* Change logcheck cronjob to start 10 minutes later; use ionice for lower workload
-* Change lirc option to listen to IP connections. Now it works with the new lirc plugin.
-* Add sshd and maybe other services to monitrc
-
-Changelog 2.0
---
-* started from scratch with a new Debian Stretch image and new setup based on [full installation manual](https://www.smarthomeNG.de/user/installation/komplettanleitung/komplettanleitung.html).
