@@ -44,6 +44,6 @@ Backups
 --
 The script */etc/cron.hourly/mysqlbackup* forces the system to create one full backup of your mysql database at midnight and incremental backups every hour. 
 
-If you want to disable backup or change the standard behaviour, edit the corresponding file. For more options see [mysql xtrabackup]
-
 Standard folder for backups is */var/backups/mysql*
+
+You need to enable the backup using setup_sql.sh
