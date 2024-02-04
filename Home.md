@@ -3,7 +3,8 @@ General
 --
 
 You get the newest Image file here: https://github.com/smarthomeNG/raspberrypi-image/releases
-Use 7zip or similar to extract the file.
+Use 7zip or similar to extract the file. Since Release 12.10.0 the image has to be split up into two parts, make sure
+your extraction tool can handle the split file correctly!
 
 #### **Base:**
 Raspberry Pi OS lite. Version is depending on image version.  Recent images are 64 bit only! See changelog below.
