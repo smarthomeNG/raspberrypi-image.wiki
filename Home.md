@@ -16,7 +16,7 @@ German UTF-8 locale is activated by default. On English keyboards y is z.
 
 #### **Compatibility**
 Images <= 1.9.2: Raspberry Pi 1 B+, Raspberry Pi 2, Raspberry Pi 3, Raspberry Pi 4
-Images >= 1.9.3: Raspberry Pi 3, Raspberry Pi 4
+Images >= 1.9.3: Raspberry Pi 3, Raspberry Pi 4 (64 bit)
 
 #### **Login**
 Standard user: smarthome
@@ -51,7 +51,7 @@ How to update:
 
 
 ## smartvisu
-smartvisu 2.8 is installed in /var/www/html/smartvisu2.8
+smartvisu 2.8 is installed in /var/www/html/smartvisu2.8 for Image version < 12.10.0, dumped in newer image versions!
 
 Latest smartvisu is installed in /var/www/html/smartvisu
 
@@ -63,7 +63,7 @@ How to update:
 
 Installation and configuration
 --
-1. "Burn" the image on a SD card using win32DiskImager, PiFiller, Etcher, Raspberry Pi Imager, etc. on a SD card or USB stick (see below) with minimum 8GB. The larger the better.
+1. "Burn" the image on a SD card using win32DiskImager, PiFiller, Etcher, Raspberry Pi Imager, etc. on a SD card or USB stick (see below) with minimum 8GB < Image 12.10.0, 16B for newer versions. The larger the better.
 2. It's recommended to run your system on a USB stick. Burn this image or copy your SD card on a stick. The procedure depends on your Raspberry Pi version:
 o Raspi <=2: On your SD card that still needs to be put in your Pi replace in *boot/cmdline.txt* the *root=..* entry with *root=/dev/sda2* If you have other USB sticks connected you need to use the PARTUUID. 
 o Raspi 3: echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt && reboot
@@ -98,6 +98,7 @@ e) Copy via USB stick. **mkdir /mnt/usb && mount /dev/sda1 /mnt/usb**
 
 7. reboot
 
+Be aware that with Image 12.10.0 it is necessary to expand the file system manually using raspi-config!
 
 Debugging
 --
@@ -110,7 +111,7 @@ c) To debug knxd you can use **knxtool groupswrite ip:localhost 0/0/1 0** Change
 
 Services
 --
-The following services are installed and running. You might update their configuration files based on your preferences.
+The following services are installed and enabled. You might update their configuration files based on your preferences.
 
 Service | Description | Config File(s)
 ---|---|---
@@ -139,19 +140,48 @@ Service | Description | Config File(s)
 [mosquitto](mosquitto) | MQTT Broker Service | /etc/mosquitto/mosquitto.conf
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
+[influxdb](influxdb) | InfluxDB2 | 
+[grafana](grafana) | Grafana | http:\//\<IP\>/grafana
+[Homebridge](homebridge) | Homebridge | 
 
-Changelog 11.1.9.5
+Changelog 12.10.0
 --
+New:
+* Homebridge, Grafana, InfluxDB pre-installed, no need for ansible playbooks anymore
+* Some more apt and python packages installed
+* dumped smartvisu 2.8 as it is outdated for sure
+
 Updated:
 * SmarthomeNG 1.9.5
 * SmartVISU 3.3.1
 * Debian bullseye 64bit lite from February 2023
 * Some logcheck, monit and other improvements
 * xtrabackup Scripts removed
-* Some more apt and python packages installed
+* Some more apt and python packages installed, some unneeded removed
 * EasyRSA updated to 3.1.2
 * PHP 8.2
 * Lirc updated and improved
+* improved system_update script
+* geoip handling for nginx (based on new approach and database)
+* freeradius config
+* updated openvpn pw reading
+
+Fixed:
+* setup script updates for correct handling of domain and alexa user/pw
+* some logging and logrotate fixes and improvements
+* logrotate for samba
+
+
+Changelog 11.1.9.5
+--
+Updated:
+* SmarthomeNG 1.10.0
+* SmartVISU 3.4
+* Debian bookworm 64bit lite from December 2023
+* Some logcheck, monit and other improvements
+* EasyRSA updated to 3.1.7
+* Python 3.10 and 3.11, running in virtual environments in folder /usr/local/smarthome/venvs
+* luacrypto replaced by lua-openssl (for reverse proxy)
 
 Fixed:
 * Github Update now possible without warnings about directory permissions
