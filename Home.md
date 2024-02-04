@@ -142,7 +142,7 @@ Service | Description | Config File(s)
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
 [influxdb](influxdb) | InfluxDB2 | http:\//\<IP\>:8386
 [grafana](grafana) | Grafana | http:\//\<IP\>/grafana
-[Homebridge](homebridge) | Homebridge | 
+[homebridge](homebridge) | Homebridge | 
 
 Changelog 12.10.0
 --
