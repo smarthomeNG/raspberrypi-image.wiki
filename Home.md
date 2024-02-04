@@ -140,7 +140,7 @@ Service | Description | Config File(s)
 [mosquitto](mosquitto) | MQTT Broker Service | /etc/mosquitto/mosquitto.conf
 [ufw](ufw) | Uncomplicated Firewall | /etc/ufw/user.rules
 [nodered](nodered) | Node-Red | http:\//\<IP\>/nodered
-[influxdb](influxdb) | InfluxDB2 | 
+[influxdb](influxdb) | InfluxDB2 | http:\//\<IP\>:8386
 [grafana](grafana) | Grafana | http:\//\<IP\>/grafana
 [Homebridge](homebridge) | Homebridge | 
 
@@ -150,6 +150,7 @@ New:
 * Homebridge, Grafana, InfluxDB pre-installed, no need for ansible playbooks anymore
 * Some more apt and python packages installed
 * dumped smartvisu 2.8 as it is outdated for sure
+* influxdb dumped for influxdb2
 
 Updated:
 * SmarthomeNG 1.9.5
