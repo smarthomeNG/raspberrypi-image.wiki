@@ -154,15 +154,13 @@ New:
 * influxdb dumped for influxdb2
 
 Updated:
-* SmarthomeNG 1.9.5
-* SmartVISU 3.3.1
-* Debian bullseye 64bit lite from February 2023
+* SmarthomeNG 1.10.0
+* SmartVISU 3.4
+* Debian bookworm 64bit lite from December 2023
 * Some logcheck, monit and other improvements
-* xtrabackup Scripts removed
-* Some more apt and python packages installed, some unneeded removed
-* EasyRSA updated to 3.1.2
-* PHP 8.2
-* Lirc updated and improved
+* EasyRSA updated to 3.1.7
+* Python 3.10 and 3.11, running in virtual environments in folder /usr/local/smarthome/venvs
+* luacrypto replaced by lua-openssl (for reverse proxy)
 * improved system_update script
 * geoip handling for nginx (based on new approach and database)
 * freeradius config
@@ -177,13 +175,15 @@ Fixed:
 Changelog 11.1.9.5
 --
 Updated:
-* SmarthomeNG 1.10.0
-* SmartVISU 3.4
-* Debian bookworm 64bit lite from December 2023
+* SmarthomeNG 1.9.5
+* SmartVISU 3.3.1
+* Debian bullseye 64bit lite from February 2023
 * Some logcheck, monit and other improvements
-* EasyRSA updated to 3.1.7
-* Python 3.10 and 3.11, running in virtual environments in folder /usr/local/smarthome/venvs
-* luacrypto replaced by lua-openssl (for reverse proxy)
+* xtrabackup Scripts removed
+* Some more apt and python packages installed, some unneeded removed
+* EasyRSA updated to 3.1.2
+* PHP 8.2
+* Lirc updated and improved
 
 Fixed:
 * Github Update now possible without warnings about directory permissions
