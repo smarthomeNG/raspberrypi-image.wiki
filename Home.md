@@ -39,7 +39,7 @@ All dependencies for SmarthomeNG are installed plus some additional packages lik
 List all installed packages with **pip3 list**
 
 Let shng install needed modules automatically on startup.
-Install additional packages as smarthome user: **pip3 --user install PACKAGENAME**
+If it does not work, define the pip command in the etc/smarthome.yaml file, e.g. to pip_command: "python3 -m pip"
 
 
 ## Smarthome NG
