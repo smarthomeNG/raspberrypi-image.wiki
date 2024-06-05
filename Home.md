@@ -39,7 +39,7 @@ All dependencies for SmarthomeNG are installed plus some additional packages lik
 List all installed packages with **pip3 list**
 
 Let shng install needed modules automatically on startup.
-If it does not work, define the pip command in the etc/smarthome.yaml file, e.g. to pip_command: "python3 -m pip"
+If it does not work, define the pip command in the etc/smarthome.yaml file, e.g. to pip_command: "/usr/local/smarthome/venvs/py_310/bin/python3 -m pip" or "/usr/local/smarthome/venvs/py_311/bin/python3 -m pip" depending on the virtual environment you want to run smarthomeng in.
 
 
 ## Smarthome NG
@@ -89,7 +89,7 @@ pip_command: /usr/local/smarthome/venvs/py_311/bin/python3 -m pip
 However, if you want to use python 3.11 you need to change the file /etc/profile.d/tweakbash.sh
 source /usr/local/smarthome/tools/act 310 -> source /usr/local/smarthome/tools/act 311
 
-In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](http://smarthomeng.de/user/konfiguration/items/initiale_itemkonfiguration.html)
+In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](https://smarthomeng.github.io/dev_doc/konfiguration/items/initiale_itemkonfiguration.html)
 
 5. You can transfer files to your Raspberry Pi using one of these methods or directly edit files on the Raspi using **nano**:
 
