@@ -72,13 +72,22 @@ o Raspi >=3+: just plug in your USB stick.
 3. Run **setup_all** to enable/disable/install or configure services, to expand your file system and change languages. BE AWARE: On English keyboards german y is z.
 4. Update SmarthomeNG configuration with your own:
 
-*etc/plugin.yaml, 
-etc/logic.yaml, 
-etc/logging.yaml, 
-etc/smarthome.yaml, 
-logics/\*, 
-items/\**
+- etc/plugin.yaml, 
+- etc/logic.yaml, 
+- etc/logging.yaml, 
+- etc/smarthome.yaml, 
+- logics/\*, 
+- items/\*,
+- structs/\*
+
 Be aware to change the editor of your choice to save **line endings** in LINUX style and the text itself as **UTF-8**!!!
+Also make sure you have this line in etc/smarthome.yaml:
+pip_command: /usr/local/smarthome/venvs/py_310/bin/python3 -m pip
+or
+pip_command: /usr/local/smarthome/venvs/py_311/bin/python3 -m pip
+
+However, if you want to use python 3.11 you need to change the file /etc/profile.d/tweakbash.sh
+source /usr/local/smarthome/tools/act 310 -> source /usr/local/smarthome/tools/act 311
 
 In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](http://smarthomeng.de/user/konfiguration/items/initiale_itemkonfiguration.html)
 
