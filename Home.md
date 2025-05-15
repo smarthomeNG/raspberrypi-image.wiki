@@ -39,7 +39,6 @@ All dependencies for SmarthomeNG are installed plus some additional packages lik
 List all installed packages with **pip3 list**
 
 Let shng install needed modules automatically on startup.
-If it does not work, define the pip command in the etc/smarthome.yaml file, e.g. to pip_command: "/usr/local/smarthome/venvs/py_310/bin/python3 -m pip" or "/usr/local/smarthome/venvs/py_311/bin/python3 -m pip" depending on the virtual environment you want to run smarthomeng in.
 
 
 ## Smarthome NG
@@ -70,6 +69,9 @@ o Raspi <=2: On your SD card that still needs to be put in your Pi replace in *b
 o Raspi 3: echo program_usb_boot_mode=1 | sudo tee -a /boot/config.txt && reboot
 o Raspi >=3+: just plug in your USB stick.
 3. Run **setup_all** to enable/disable/install or configure services, to expand your file system and change languages. BE AWARE: On English keyboards german y is z.
+
+4. For Image 12.10.0 and higher, check the available SD card space using "df -h" and expand the file system using 'raspi-config' > Advanced options if neccessary. Otherwise, the file system might use only 10 GB of the SD card capacity.
+
 4. Update SmarthomeNG configuration with your own:
 
 - etc/plugin.yaml, 
@@ -81,12 +83,8 @@ o Raspi >=3+: just plug in your USB stick.
 - structs/\*
 
 Be aware to change the editor of your choice to save **line endings** in LINUX style and the text itself as **UTF-8**!!!
-Also make sure you have this line in etc/smarthome.yaml:
-pip_command: /usr/local/smarthome/venvs/py_310/bin/python3 -m pip
-or
-pip_command: /usr/local/smarthome/venvs/py_311/bin/python3 -m pip
 
-However, if you want to use python 3.11 you need to change the file /etc/profile.d/tweakbash.sh
+If you want to use python 3.11 you need to change the file /etc/profile.d/tweakbash.sh
 source /usr/local/smarthome/tools/act 310 -> source /usr/local/smarthome/tools/act 311
 
 In the items directory you might create one file for each room or technology, etc. Also see [official smarthomeNG Site](https://smarthomeng.github.io/dev_doc/konfiguration/items/initiale_itemkonfiguration.html)
@@ -108,7 +106,6 @@ e) Copy via USB stick. **mkdir /mnt/usb && mount /dev/sda1 /mnt/usb**
 
 7. reboot
 
-Be aware that with Image 12.10.0 it is necessary to expand the file system manually using raspi-config!
 
 Debugging
 --
