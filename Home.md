@@ -148,7 +148,25 @@ Service | Description | Config File(s)
 [grafana](grafana) | Grafana | http:\//\<IP\>/grafana
 [homebridge](homebridge) | Homebridge | 
 
-Changelog 12.10.0
+Changelog 12.1.12.2
+--
+New:
+* Some more apt and python packages installed
+
+Updated:
+* SmarthomeNG 1.12.2
+* SmartVISU 3.6
+* Debian Trixie 64bit lite from June 2026
+* Some logcheck, monit and other improvements
+* EasyRSA updated
+* Python 3.13, running in virtual environments in folder /usr/local/smarthome/venvs
+* improved system_update script
+
+Fixed:
+* setup script updates
+* some logging and logrotate fixes and improvements
+
+Changelog 12.1.10.0
 --
 New:
 * Homebridge, Grafana, InfluxDB pre-installed, no need for ansible playbooks anymore
