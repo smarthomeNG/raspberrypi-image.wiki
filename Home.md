@@ -152,15 +152,17 @@ Changelog 12.1.12.2
 --
 New:
 * Some more apt and python packages installed
+* Script to remove frozen mails from exim4
 
 Updated:
 * SmarthomeNG 1.12.2
 * SmartVISU 3.6
 * Debian Trixie 64bit lite from June 2026
 * Some logcheck, monit and other improvements
-* EasyRSA updated
+* EasyRSA updated to 3.2.5
 * Python 3.13, running in virtual environments in folder /usr/local/smarthome/venvs
 * improved system_update script
+* Improved service scripts
 
 Fixed:
 * setup script updates
